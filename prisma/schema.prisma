@@ -1,0 +1,27 @@
+// schema.prisma - Step 1: Basic setup
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  image     String?
+  boards    Board[]  @relation("UserBoards")
+  createdAt DateTime @default(now())
+}
+
+model Board {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdBy   String
+  user        User     @relation("UserBoards", fields: [createdBy], references: [id])
+  createdAt   DateTime @default(now())
+}
